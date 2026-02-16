@@ -1,0 +1,15 @@
+installation gn3
+sudo apt install gns3-gui gns3-server
+
+instalattion docker
+sudo apt install docker.io
+sudo usermod -aG docker $USER
+sudo docker build -t router-frr .
+
+
+sudo apt install gnome-terminal
+
+sudo apt install telnet
+
+
+
