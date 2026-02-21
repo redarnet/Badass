@@ -16,8 +16,7 @@ RUN sed -i 's/bgpd=no/bgpd=yes/' /etc/frr/daemons && \
     sed -i 's/isisd=no/isisd=yes/' /etc/frr/daemons && \
     sed -i 's/zebra=no/zebra=yes/' /etc/frr/daemons
 
-COPY frr.conf /etc/frr/frr.conf
 
+CMD ["/usr/lib/frr/frrinit.sh", "start"]
 
-CMD ["/bin/bash"]
 
