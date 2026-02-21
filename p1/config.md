@@ -135,7 +135,6 @@ Then run diagnostic commands:
 
 ```
 show ip route
-show ip bgp summary
 ```
 
 Ensure the following services are active:
@@ -149,6 +148,15 @@ Ensure the following services are active:
 
 ## 6. Requirements Checklist (Part 1)
 
+
+```bash
+
+vtysh
+show ip bgp summary
+show ip ospf 
+show daemons
+
+```
 ### Router Image (`badass-router`)
 
 - [x] Packet routing software (FRR / zebra)

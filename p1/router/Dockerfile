@@ -16,6 +16,10 @@ RUN sed -i 's/bgpd=no/bgpd=yes/' /etc/frr/daemons && \
     sed -i 's/isisd=no/isisd=yes/' /etc/frr/daemons && \
     sed -i 's/zebra=no/zebra=yes/' /etc/frr/daemons
 
+
+RUN chown -R frr:frr /etc/frr
+
+COPY frr.conf /etc/frr/frr.conf
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
 
