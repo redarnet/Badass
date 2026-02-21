@@ -1,0 +1,167 @@
+# BADASS – Part 1
+## GNS3 Configuration with Docker
+
+This document explains how to use the two Docker images created for Part 1:
+
+| Image | Role |
+|---|---|
+| `badass-host` | Simulated end host |
+| `badass-router` | Router running FRRouting (FRR) |
+
+---
+
+## Table of Contents
+
+1. [Verify Docker Images](#1-verify-docker-images)
+2. [Import Images into GNS3](#2-import-images-into-gns3)
+3. [Create a Test Topology](#3-create-a-test-topology)
+4. [Configure Network Interfaces](#4-configure-network-interfaces)
+5. [Verify Connectivity](#5-verify-connectivity)
+6. [Verify FRRouting Services](#6-verify-frrouting-services)
+7. [Requirements Checklist](#7-requirements-checklist-part-1)
+
+---
+
+## 1. Verify Docker Images
+
+After running:
+
+```bash
+make
+```
+
+Verify the images exist:
+
+```bash
+docker images
+```
+
+You should see both `badass-host` and `badass-router` listed.
+
+---
+
+## 2. Import Images into GNS3
+
+### Step 1 – Open GNS3
+
+Start GNS3 and ensure:
+
+- Docker is installed and running
+- GNS3 can access Docker via **Edit → Preferences → Docker**
+
+### Step 2 – Add Docker Templates
+
+Navigate to: **Edit → Preferences → Docker → Docker Containers → New**
+
+
+## 2. Create a Test Topology
+
+Example simple topology:
+
+```
+Host1 ──── Router ──── Host2
+```
+
+In GNS3, drag and drop:
+
+- 2 × `badass-host`
+- 1 × `badass-router`
+
+Then connect them using links.
+
+---
+
+## 3. Configure Network Interfaces
+
+Inside each container, start by checking available interfaces:
+
+```bash
+ip addr
+```
+
+Then assign IP addresses manually as follows:
+
+### Host1
+
+```bash
+ip addr add 192.168.1.10/24 dev eth0
+ip route add default via 192.168.1.1
+```
+
+### Router
+
+```bash
+ip addr add 192.168.1.1/24 dev eth0
+ip addr add 192.168.2.1/24 dev eth1
+```
+
+### Host2
+
+```bash
+ip addr add 192.168.2.10/24 dev eth0
+ip route add default via 192.168.2.1
+```
+
+---
+
+## 4. Verify Connectivity
+
+Run a ping from one host to the other:
+
+```bash
+ping 192.168.2.1
+ping 192.168.1.1
+```
+
+If correctly configured, both hosts should be able to communicate through the router.
+
+---
+
+## 5. Verify FRRouting Services
+
+Inside the router container, check running processes:
+
+```bash
+ps aux | grep frr
+```
+
+Or connect via the FRR shell:
+
+```bash
+vtysh
+```
+
+Then run diagnostic commands:
+
+```
+show ip route
+show ip bgp summary
+```
+
+Ensure the following services are active:
+
+- `zebra`
+- `bgpd`
+- `ospfd`
+- `isisd`
+
+---
+
+## 6. Requirements Checklist (Part 1)
+
+### Router Image (`badass-router`)
+
+- [x] Packet routing software (FRR / zebra)
+- [x] `bgpd` service active
+- [x] `ospfd` service active
+- [x] `isisd` service active
+- [x] Busybox or equivalent
+
+### Host Image (`badass-host`)
+
+- [x] Busybox or equivalent
+- [x] Basic network tools
+
+---
+
+*End of Part 1*
