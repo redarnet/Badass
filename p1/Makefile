@@ -1,5 +1,5 @@
-NAME_HOST=badass-host
-NAME_ROUTER=badass-router
+NAME_HOST=redarnet_host
+NAME_ROUTER=redarnet_router
 
 all: build
 
