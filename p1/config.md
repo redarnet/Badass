@@ -54,7 +54,7 @@ Start GNS3 and ensure:
 Navigate to: **Edit → Preferences → Docker → Docker Containers → New**
 
 
-## 2. Create a Test Topology
+## 3. Create a Test Topology
 
 Example simple topology:
 
@@ -71,7 +71,7 @@ Then connect them using links.
 
 ---
 
-## 3. Configure Network Interfaces
+## 4. Configure Network Interfaces
 
 Inside each container, start by checking available interfaces:
 
@@ -104,7 +104,7 @@ ip route add default via 192.168.2.1
 
 ---
 
-## 4. Verify Connectivity
+## 5. Verify Connectivity
 
 Run a ping from one host to the other:
 
@@ -117,7 +117,7 @@ If correctly configured, both hosts should be able to communicate through the ro
 
 ---
 
-## 5. Verify FRRouting Services
+## 6. Verify FRRouting Services
 
 Inside the router container, check running processes:
 
@@ -146,7 +146,7 @@ Ensure the following services are active:
 
 ---
 
-## 6. Requirements Checklist (Part 1)
+## 7. Requirements Checklist (Part 1)
 
 
 ```bash
