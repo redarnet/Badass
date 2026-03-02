@@ -51,8 +51,17 @@ Start GNS3 and ensure:
 
 ### Step 2 – Add Docker Templates
 
-Navigate to: **Edit → Preferences → Docker → Docker Containers → New**
+- Navigate to: **Edit → Preferences → Docker → Docker Containers → New**
 
+- Choose a image :
+
+<img width="747" height="485" alt="image" src="https://github.com/user-attachments/assets/4faf8953-8a68-4f71-b822-2b91d3183189" />
+
+- Click "Next" until "Finish" appears
+
+- Then, click on "Apply" to save the container you have just created :
+
+<img width="788" height="223" alt="image" src="https://github.com/user-attachments/assets/79327ae5-573c-4f4a-abb6-6b4414cf6db8" />
 
 ## 3. Create a Test Topology
 
