@@ -71,8 +71,7 @@ Example simple topology:
 Host1 ──── Router ──── Host2
 ```
 
-In GNS3, click on "Browne all devices" 
-
+In GNS3, click on "Browne all devices".
 The containers you have created will be displayed:
 
 <img width="358" height="407" alt="image" src="https://github.com/user-attachments/assets/8ee74a8b-e432-4119-a741-3a53fe6ca2cd" />
