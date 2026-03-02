@@ -5,8 +5,8 @@ This document explains how to use the two Docker images created for Part 1:
 
 | Image | Role |
 |---|---|
-| `badass-host` | Simulated end host |
-| `badass-router` | Router running FRRouting (FRR) |
+| `redarnet-host` | Simulated end host |
+| `redarnet-router` | Router running FRRouting (FRR) |
 
 ---
 
@@ -36,7 +36,7 @@ Verify the images exist:
 docker images
 ```
 
-You should see both `badass-host` and `badass-router` listed.
+You should see both `redarnet-host` and `redarnet-router` listed.
 
 ---
 
@@ -64,8 +64,8 @@ Host1 ──── Router ──── Host2
 
 In GNS3, drag and drop:
 
-- 2 × `badass-host`
-- 1 × `badass-router`
+- 2 × `redarnet-host`
+- 1 × `redarnet-router`
 
 Then connect them using links.
 
@@ -157,7 +157,7 @@ show ip ospf
 show daemons
 
 ```
-### Router Image (`badass-router`)
+### Router Image (`redarnet-router`)
 
 - [x] Packet routing software (FRR / zebra)
 - [x] `bgpd` service active
@@ -165,7 +165,7 @@ show daemons
 - [x] `isisd` service active
 - [x] Busybox or equivalent
 
-### Host Image (`badass-host`)
+### Host Image (`redarnet-host`)
 
 - [x] Busybox or equivalent
 - [x] Basic network tools
