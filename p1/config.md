@@ -5,8 +5,8 @@ This document explains how to use the two Docker images created for Part 1:
 
 | Image | Role |
 |---|---|
-| `redarnet-host` | Simulated end host |
-| `redarnet-router` | Router running FRRouting (FRR) |
+| `badass-host` | Simulated end host |
+| `badass-router` | Router running FRRouting (FRR) |
 
 ---
 
@@ -36,7 +36,7 @@ Verify the images exist:
 docker images
 ```
 
-You should see both `redarnet-host` and `redarnet-router` listed.
+You should see both `badass-host` and `badass-router` listed.
 
 ---
 
@@ -51,19 +51,10 @@ Start GNS3 and ensure:
 
 ### Step 2 – Add Docker Templates
 
-- Navigate to: **Edit → Preferences → Docker → Docker Containers → New**
+Navigate to: **Edit → Preferences → Docker → Docker Containers → New**
 
-- Choose a image :
 
-<img width="747" height="485" alt="image" src="https://github.com/user-attachments/assets/4faf8953-8a68-4f71-b822-2b91d3183189" />
-
-- Click "Next" until "Finish" appears
-
-- Then, click on "Apply" to save the container you have just created :
-
-<img width="788" height="223" alt="image" src="https://github.com/user-attachments/assets/79327ae5-573c-4f4a-abb6-6b4414cf6db8" />
-
-## 3. Create a Test Topology
+## 2. Create a Test Topology
 
 Example simple topology:
 
@@ -73,17 +64,14 @@ Host1 ──── Router ──── Host2
 
 In GNS3, drag and drop:
 
-- 2 × `redarnet-host`
-- 1 × `redarnet-router`
+- 2 × `badass-host`
+- 1 × `badass-router`
 
-Then connect them using links:
-
-<img width="758" height="347" alt="image" src="https://github.com/user-attachments/assets/2b4df288-5498-4c50-b386-e7501dcbf580" />
-
+Then connect them using links.
 
 ---
 
-## 4. Configure Network Interfaces
+## 3. Configure Network Interfaces
 
 Inside each container, start by checking available interfaces:
 
@@ -116,7 +104,7 @@ ip route add default via 192.168.2.1
 
 ---
 
-## 5. Verify Connectivity
+## 4. Verify Connectivity
 
 Run a ping from one host to the other:
 
@@ -129,7 +117,7 @@ If correctly configured, both hosts should be able to communicate through the ro
 
 ---
 
-## 6. Verify FRRouting Services
+## 5. Verify FRRouting Services
 
 Inside the router container, check running processes:
 
@@ -158,7 +146,7 @@ Ensure the following services are active:
 
 ---
 
-## 7. Requirements Checklist (Part 1)
+## 6. Requirements Checklist (Part 1)
 
 
 ```bash
@@ -169,7 +157,7 @@ show ip ospf
 show daemons
 
 ```
-### Router Image (`redarnet-router`)
+### Router Image (`badass-router`)
 
 - [x] Packet routing software (FRR / zebra)
 - [x] `bgpd` service active
@@ -177,7 +165,7 @@ show daemons
 - [x] `isisd` service active
 - [x] Busybox or equivalent
 
-### Host Image (`redarnet-host`)
+### Host Image (`badass-host`)
 
 - [x] Busybox or equivalent
 - [x] Basic network tools
