@@ -84,12 +84,13 @@ Then, drag and drop:
 
 Then connect them using links (to generate link, click on the "Add a link" button) :
 
-<img width="758" height="347" alt="image" src="https://github.com/user-attachments/assets/2b4df288-5498-4c50-b386-e7501dcbf580" />
-
+<img width="705" height="311" alt="image" src="https://github.com/user-attachments/assets/0f8b9867-0262-4dec-960d-4ac7cfb4ab0c" />
 
 ---
 
 ## 4. Configure Network Interfaces
+
+To access a container, right click on one a choose "Auxiliary console".
 
 Inside each container, start by checking available interfaces:
 
