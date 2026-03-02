@@ -59,7 +59,7 @@ Start GNS3 and ensure:
 
 - Click "Next" until "Finish" appears
 
-- Then, click on "Apply" to save the container you have just created :
+- Then, click on "Apply" to save the container you just have created :
 
 <img width="788" height="223" alt="image" src="https://github.com/user-attachments/assets/79327ae5-573c-4f4a-abb6-6b4414cf6db8" />
 
@@ -71,7 +71,13 @@ Example simple topology:
 Host1 ──── Router ──── Host2
 ```
 
-In GNS3, drag and drop:
+In GNS3, click on "Browne all devices" 
+
+The containers you have created will be displayed:
+
+
+
+Then, drag and drop:
 
 - 2 × `redarnet-host`
 - 1 × `redarnet-router`
