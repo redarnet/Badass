@@ -67,7 +67,10 @@ In GNS3, drag and drop:
 - 2 × `redarnet-host`
 - 1 × `redarnet-router`
 
-Then connect them using links.
+Then connect them using links:
+
+<img width="758" height="347" alt="image" src="https://github.com/user-attachments/assets/2b4df288-5498-4c50-b386-e7501dcbf580" />
+
 
 ---
 
