@@ -36,7 +36,7 @@ ip link show vxlan10
 ```
 ### Add the physical interface eth1 to bridge br0
 ```bash
-brctl addif br0 eth1 
+brctl addif br0 eth1
 ```
 ### Add the VXLAN tunnel interface to the bridge
 ```bash
