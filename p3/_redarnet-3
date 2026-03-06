@@ -2,7 +2,6 @@
 vtysh
 conf t
 
-hostname frr-3
 no ipv6 forwarding
 !
 interface eth1

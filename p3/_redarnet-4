@@ -8,7 +8,6 @@ brctl addif br0 eth0
 vtysh
 conf t
 
-hostname frrr-4
 no ipv6 forwarding
 !
 interface eth2
