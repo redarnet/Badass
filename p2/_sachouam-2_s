@@ -1,0 +1,15 @@
+Config for redarnet-router-2
+
+création de br0
+
+ip addr add 10.1.1.2/24 dev eth0
+
+création du VXLAN avec remote 10.1.1.1 local 10.1.1.2
+
+ip addr add 20.1.1.2/24 dev vxlan10
+
+ajout de eth1 dans br0
+
+ajout de vxlan10 dans br0
+
+activation de vxlan10

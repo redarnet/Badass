@@ -6,7 +6,6 @@ First of all, change the shell type to bash so that every command is rightfully 
 ```sh
 bash
 ```
-
 ### Create a new virtual network bridge named `br0`
 ```sh
 ip link add br0 type bridge
