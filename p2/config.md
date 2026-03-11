@@ -2,6 +2,11 @@
 
 ## create bridge interface 
 
+First of all, change the shell type to bash so that every command is rightfully interpreted :
+```sh
+bash
+```
+
 ### Create a new virtual network bridge named `br0`
 ```sh
 ip link add br0 type bridge
@@ -30,17 +35,17 @@ ip addr add  20.1.1.1/24 dev vxlan10
 ```bash
 ip -d link show vxlan10
 ```
-do this command if it doesn't work:
-```bash
-ip link show vxlan10
-```
 ### Add the physical interface eth1 to bridge br0
 ```bash
-brctl addif br0 eth1
+# brctl addif br0 eth1
+# or
+ip link set dev eth1 master br0
 ```
 ### Add the VXLAN tunnel interface to the bridge
 ```bash
-brctl addif br0 vxlan10
+# brctl addif br0 vxlan10
+# or
+ip link set dev vxlan10 master br0
 ```
 ### Activate the network interface vxlan10
 ```bash
@@ -51,6 +56,10 @@ ip link set dev vxlan10 up
 
 ## create bridge interface
 
+First of all, change the shell type to bash so that every command is rightfully interpreted :
+```sh
+bash
+```
 ### Add `br0` network bridge 
 ```sh
 ip link add br0 type bridge
@@ -77,11 +86,15 @@ ip link set dev vxlan10 up
 ```
 ### Add the physical interface eth1 to bridge br0
 ```bash
-brctl addif br0 eth1 
+# brctl addif br0 eth1
+# or
+ip link set dev eth1 master br0
 ```
 ### Add the VXLAN tunnel interface to the bridge
 ```bash
-brctl addif br0 vxlan10
+# brctl addif br0 vxlan10
+# or
+ip link set dev vxlan10 master br0
 ```
 
 # Config for redarnet_host-1
