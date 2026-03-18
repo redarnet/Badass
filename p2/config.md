@@ -26,6 +26,10 @@ ip addr show eth0
 ```sh
 ip link add name vxlan10 type vxlan id 10 dev eth0 remote 10.1.1.2 local 10.1.1.1 dstport 4789
 ```
+#### MULTICAST configuration
+```sh
+ip link add name vxlan10 type vxlan id 10 dev eth0 remote 10.1.1.2 local 10.1.1.1 dstport 4789
+```
 ### Assign an IP address to the VXLAN interface `vxlan10`
 ```sh
 ip addr add  20.1.1.1/24 dev vxlan10
@@ -48,6 +52,18 @@ ip link set dev vxlan10 master br0
 ```
 ### Activate the network interface vxlan10
 ```bash
+ip link set dev vxlan10 up
+```
+
+## MULTICAST Setup
+```sh
+ip link add bro type bridge
+ip link set dev bro up
+ip addr add 10.1.1.1/24 dev etho
+Ip link add name vxlan10 type vxlan id 10 dev etho group 239.1.1.1 dstport 4789
+ip addr add 20.1.1.1/24 dev vxlan10
+ip link set dev eth1 master br0
+ip link set dev vxlan10 master br0
 ip link set dev vxlan10 up
 ```
 
@@ -96,6 +112,18 @@ ip link set dev eth1 master br0
 ip link set dev vxlan10 master br0
 ```
 
+## MULTICAST Setup
+```sh
+ip link add bro type bridge
+ip link set dev bro up
+ip addr add 10.1.1.2/24 dev etho
+Ip link add name vxlan10 type vxlan id 10 dev etho group 239.1.1.1 dstport 4789
+ip addr add 20.1.1.2/24 dev vxlan10
+ip link set dev eth1 master br0
+ip link set dev vxlan10 master br0
+ip link set dev vxlan10 up
+```
+
 # Config for redarnet_host-1
 
 ##
@@ -113,3 +141,5 @@ ip addr add 30.1.1.1/24 dev eth1
 ```sh
 ip addr add 30.1.1.2/24 dev eth1
 ```
+
+# MULTICAST
