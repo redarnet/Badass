@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# Host 01 Configuration
+
+## Add IP address to the interface `eth1`
+
+ip addr add 30.1.1.1/24 dev eth1
+
+## ping the other machine to test the setup
+
+ping 10.1.1.2
