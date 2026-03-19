@@ -22,7 +22,7 @@ ip addr add 10.1.1.1/24 dev eth0
 ```sh
 ip addr show eth0
 ```
-### CREATE THE VXLAN INTERFACE
+## CREATE THE VXLAN INTERFACE
 ```sh
 ip link add name vxlan10 type vxlan id 10 dev eth0 remote 10.1.1.2 local 10.1.1.1 dstport 4789
 ```
