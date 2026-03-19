@@ -26,10 +26,6 @@ ip addr show eth0
 ```sh
 ip link add name vxlan10 type vxlan id 10 dev eth0 remote 10.1.1.2 local 10.1.1.1 dstport 4789
 ```
-#### MULTICAST configuration
-```sh
-ip link add name vxlan10 type vxlan id 10 dev eth0 remote 10.1.1.2 local 10.1.1.1 dstport 4789
-```
 ### Assign an IP address to the VXLAN interface `vxlan10`
 ```sh
 ip addr add  20.1.1.1/24 dev vxlan10
@@ -56,7 +52,7 @@ ip link set dev vxlan10 up
 ```
 
 ## MULTICAST Setup
-```sh
+```bash
 ip link add br0 type bridge
 ip link set dev br0 up
 ip addr add 10.1.1.1/24 dev eth0
