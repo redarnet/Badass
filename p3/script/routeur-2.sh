@@ -17,28 +17,29 @@ touch /etc/frr/vtysh.conf
 vtysh << EOF
 conf t
 
-interface lo
- ip address $LO_IP/32
-exit
-
+no ipv6 forwarding
+!
 interface eth0
- ip address $UNDERLAY_IP
+ ip address 10.1.1.2/30
  ip ospf area 0
-exit
-
-router ospf
-exit
-
+!
+interface lo
+ ip address 1.1.1.2/32
+ ip ospf area 0
+!
 router bgp 1
- bgp router-id $LO_IP
- neighbor $NEIGHBOR_IP remote-as 1
- neighbor $NEIGHBOR_IP update-source lo
-exit
-
+ neighbor 1.1.1.1 remote-as 1
+ neighbor 1.1.1.1 update-source lo
+!
 address-family l2vpn evpn
- neighbor $NEIGHBOR_IP activate
- advertise-all-vni
+  neighbor 1.1.1.1 activate
+  advertise-all-vni
 exit-address-family
+!
+router ospf
+!
+
+
 
 end
 write
