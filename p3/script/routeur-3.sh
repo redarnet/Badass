@@ -1,6 +1,14 @@
 #!/bin/bash
 
 
+ip link add br0 type bridge
+ip link set dev br0 up
+ip link add vxlan10 type vxlan id 10 dstport 4789
+ip link set dev vxlan10 up
+ip link set vxlan10 master br0
+ip link set eth0 master br0 
+
+
 # --- FRR
 
 touch /etc/frr/vtysh.conf
@@ -23,7 +31,7 @@ router bgp 1
 !
 address-family l2vpn evpn
   neighbor 1.1.1.1 activate
-    advertise-all-vni
+  advertise-all-vni
 exit-address-family
 !
 router ospf

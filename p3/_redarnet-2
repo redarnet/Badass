@@ -8,7 +8,7 @@ ip link set vxlan10 master br0
 ip link set eth1 master br0
 
 vtysh
-conf  t
+conf t
 
 no ipv6 forwarding
 !

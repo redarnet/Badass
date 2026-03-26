@@ -7,7 +7,7 @@ ip link set dev vxlan10 up
 # brctl addif br0 vxlan10
 # brctl addif br0 eth0
 ip link set vxlan10 master br0
-ip link set eth1 master br0
+ip link set eth0 master br0
 
 touch /etc/frr/vtysh.conf
 
