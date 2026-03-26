@@ -1,34 +1,52 @@
 
+# Access the FRRouting CLI
 vtysh
+# Enter global configuration mode
 conf t
 
+# Disable IPv6 forwarding on this router
 no ipv6 forwarding
 !
+# Configure interface eth0 with IP address 10.1.1.1 in the /30 subnet
 interface eth0
  ip address 10.1.1.1/30
 !
+# Configure interface eth1 with IP address 10.1.1.5 in the /30 subnet
 interface eth1
  ip address 10.1.1.5/30
 !
+# Configure interface eth2 with IP address 10.1.1.9 in the /30 subnet
 interface eth2
  ip address 10.1.1.9/30
 !
+# Configure loopback interface with IP address 1.1.1.1/32 (used for BGP peering)
 interface lo
  ip address 1.1.1.1/32
 !
+# Configure BGP routing with AS (Autonomous System) number 1
 router bgp 1
+ # Create a peer group named "ibgp" for iBGP neighbors
  neighbor ibgp peer-group
+ # Set the remote AS number for this peer group to 1 (internal BGP)
  neighbor ibgp remote-as 1
+ # Use loopback interface as the source for BGP updates
  neighbor ibgp update-source lo
+# Listen for BGP connections from any router in the 1.1.1.0/29 range and assign them to the ibgp peer group
 bgp listen range 1.1.1.0/29 peer-group ibgp
 !
+# Enable L2VPN EVPN address family for this BGP configuration
 address-family l2vpn evpn
+  # Activate EVPN for the ibgp peer group
   neighbor ibgp activate
+  # Configure this router as a route reflector for EVPN routes
   neighbor ibgp route-reflector-client
 exit-address-family
 !
+# Configure OSPF routing protocol
 router ospf
+ # Advertise all networks in the entire network range under OSPF area 0
  network 0.0.0.0/0 area 0
 !
+# Configure VTY (virtual terminal) settings
 line vty
 !

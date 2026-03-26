@@ -1,34 +1,52 @@
 
 
+# Create a new Linux bridge interface named br0
 ip link add br0 type bridge
+# Bring up the bridge interface
 ip link set dev br0 up
+# Create a VXLAN (Virtual eXtensible LAN) interface with VNI 10 and default port 4789
 ip link add vxlan10 type vxlan id 10 dstport 4789
+# Bring up the VXLAN interface
 ip link set dev vxlan10 up
+# Add the VXLAN interface as a port on the bridge (allows traffic between bridge and VXLAN tunnel)
 ip link set vxlan10 master br0
+# Add physical interface eth1 to the bridge (allows bridged traffic on this interface)
 ip link set eth1 master br0
 
+# Access the FRRouting CLI
 vtysh
+# Enter global configuration mode
 conf t
 
+# Disable IPv6 forwarding on this router
 no ipv6 forwarding
 !
+# Configure interface eth0 with IP address 10.1.1.2 in the /30 subnet and enable OSPF area 0 on it
 interface eth0
  ip address 10.1.1.2/30
  ip ospf area 0
 !
+# Configure loopback interface with IP address 1.1.1.2/32 (used for BGP peering) and enable OSPF on it
 interface lo
  ip address 1.1.1.2/32
  ip ospf area 0
 !
+# Configure BGP routing with AS number 1
 router bgp 1
+ # Set route reflector client 1.1.1.1 (a neighbor router) to be in AS 1
  neighbor 1.1.1.1 remote-as 1
+ # Use loopback interface as the source for BGP updates
  neighbor 1.1.1.1 update-source lo
 !
+# Enable L2VPN EVPN address family for this BGP configuration
 address-family l2vpn evpn
+  # Activate EVPN with the route reflector (1.1.1.1)
   neighbor 1.1.1.1 activate
+  # Advertise all VXLAN VNIs (Virtual Network IDs) through BGP EVPN
   advertise-all-vni
 exit-address-family
 !
+# Configure OSPF routing protocol
 router ospf
 !
 
