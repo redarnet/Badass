@@ -2,8 +2,8 @@
 
 # ROUTERS
 
-CONTAINER1=$(docker ps --filter "name=_redarnet-1" --format  "{{.ID}}")
 CONTAINER2=$(docker ps --filter "name=_redarnet-2" --format  "{{.ID}}")
+CONTAINER1=$(docker ps --filter "name=_redarnet-1" --format  "{{.ID}}")
 CONTAINER3=$(docker ps --filter "name=_redarnet-3" --format  "{{.ID}}")
 CONTAINER4=$(docker ps --filter "name=_redarnet-4" --format  "{{.ID}}")
 

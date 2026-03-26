@@ -1,6 +1,7 @@
 #!/bin/bash
 
 
+touch /etc/frr/vtysh.conf
 # --- FRR
 
 vtysh << EOF

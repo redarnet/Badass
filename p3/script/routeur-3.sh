@@ -3,6 +3,7 @@
 
 # --- FRR
 
+touch /etc/frr/vtysh.conf
 vtysh << EOF
 conf t
 
