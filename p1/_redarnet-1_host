@@ -2,15 +2,21 @@
 
 ## Host1
 
+# Add IP address 192.168.1.10/24 to interface eth0 (assigns IP to the host on the 192.168.1.0/24 network)
 ip addr add 192.168.1.10/24 dev eth0
+# Set default gateway to 192.168.1.1 (router address that will route packets to other networks)
 ip route add default via 192.168.1.1
 
 ## Host2
 
+# Add IP address 192.168.2.10/24 to interface eth0 (assigns IP to the host on the 192.168.2.0/24 network)
 ip addr add 192.168.2.10/24 dev eth0
+# Set default gateway to 192.168.2.1 (router address that will route packets to other networks)
 ip route add default via 192.168.2.1
 
 # Check connectivity
 
+# Send ICMP echo request to 192.168.1.1 to verify reachability and network connection to the router
 ping 192.168.1.1
+# Send ICMP echo request to 192.168.2.1 to verify reachability and network connection to the router
 ping 192.168.2.1

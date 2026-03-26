@@ -1,12 +1,15 @@
 # Configure Network Interfaces
 
+# Add IP address  to interface eth0 and eth1 (allows routing to network 192.168.1.0/24)
 ip addr add 192.168.1.1/24 dev eth0
 ip addr add 192.168.2.1/24 dev eth1
 
 # Verify FRRouting Services
 
+# Display all running processes and filter for those containing "frr" to check if FRRouting daemon is running
 ps aux | grep frr
 
 # Run diagnostic commands
 
+# Display the current routing table to see all known routes and their next hops
 show ip route
