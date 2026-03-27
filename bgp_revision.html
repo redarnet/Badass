@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGP at Doors — Guide de révision</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --border: #1e2d45;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --danger: #ef4444;
+    --card: #0d1526;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 60px 0 50px;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,255,0.3); }
+    50% { box-shadow: 0 0 0 6px rgba(0,229,255,0); }
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Table of contents */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+  }
+
+  .toc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .toc a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--accent); }
+  .toc a span { color: var(--border); margin-right: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+  /* Sections */
+  .section {
+    margin-bottom: 60px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 30px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-title .icon {
+    font-size: 1.2rem;
+  }
+
+  .card p {
+    color: #94a3b8;
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+
+  /* Highlighted box */
+  .highlight-box {
+    background: rgba(0,229,255,0.05);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    font-size: 0.88rem;
+    color: #93c5fd;
+  }
+
+  .highlight-box strong {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Comparison grid */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .compare-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .compare-box.left { border-top: 2px solid var(--accent2); }
+  .compare-box.right { border-top: 2px solid var(--accent3); }
+
+  .compare-box h4 {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .compare-box.left h4 { color: var(--accent2); }
+  .compare-box.right h4 { color: var(--accent3); }
+
+  .compare-box ul {
+    list-style: none;
+    font-size: 0.83rem;
+    color: #94a3b8;
+  }
+
+  .compare-box ul li {
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .compare-box ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  /* Code-style terminal block */
+  .terminal {
+    background: #020812;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #4ade80;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+
+  .terminal .prompt { color: var(--muted); }
+  .terminal .cmd { color: var(--accent); }
+  .terminal .comment { color: #374151; }
+  .terminal .output { color: #94a3b8; }
+
+  /* Flow diagram avec SVG inline */
+  .diagram-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .tag-warn { background: rgba(245,158,11,0.15); color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); }
+  .tag-ok { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); }
+  .tag-key { background: rgba(124,58,237,0.15); color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
+
+  /* Important callout */
+  .callout {
+    display: flex;
+    gap: 14px;
+    background: rgba(245,158,11,0.05);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 14px 0;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .callout-text { font-size: 0.88rem; color: #fde68a; }
+  .callout-text strong { color: var(--accent4); }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 40px 0;
+  }
+
+  /* Route type cards */
+  .route-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .route-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .route-card.t2 { border-top: 3px solid var(--accent3); }
+  .route-card.t3 { border-top: 3px solid var(--accent2); }
+
+  .route-type-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .t2 .route-type-num { color: var(--accent3); }
+  .t3 .route-type-num { color: var(--accent2); }
+
+  .route-card h4 {
+    font-size: 0.9rem;
+    margin: 8px 0 6px;
+  }
+
+  .t2 h4 { color: var(--accent3); }
+  .t3 h4 { color: var(--accent2); }
+
+  .route-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    .compare, .route-cards { grid-template-columns: 1fr; }
+    h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge">42 Network — Guide de révision</div>
+    <h1>BGP at Doors of<br>Autonomous Systems</h1>
+    <p class="subtitle">// tout ce qu'il faut savoir pour la soutenance</p>
+  </header>
+
+  <div class="toc">
+    <div class="toc-title">// Sommaire</div>
+    <a href="#gns3"><span>01</span>GNS3, Docker & les outils de base</a>
+    <a href="#partie1"><span>02</span>Partie 1 — BGPD, OSPFD, Routing Engine, BusyBox</a>
+    <a href="#partie2"><span>03</span>Partie 2 — VXLAN, Bridge, Broadcast vs Multicast</a>
+    <a href="#partie3"><span>04</span>Partie 3 — BGP-EVPN, Route Reflector, VTEP, VNI, Type 2/3</a>
+  </div>
+
+  <!-- SECTION 0: GNS3 -->
+  <div class="section" id="gns3">
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <h2 class="section-title">Vue d'ensemble</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🖥️</span> C'est quoi GNS3 ?</div>
+      <p>
+        GNS3 est un <strong>simulateur de réseau graphique</strong>. Il te permet de créer un réseau virtuel complet sur ta machine : des routeurs, des switches, des hôtes… sans avoir besoin de vrai matériel physique. Tu glisses-déposes des machines sur un canvas, tu traces des câbles virtuels entre elles, et tu peux entrer dedans comme si c'était de vraies machines.
+      </p>
+      <div class="highlight-box">
+        <strong>Analogie</strong>
+        C'est comme un bac à sable pour ingénieur réseau. Tu simules une vraie infrastructure d'entreprise sur ton laptop.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📦</span> C'est quoi BGP globalement ?</div>
+      <p>
+        BGP (Border Gateway Protocol) est <strong>le protocole de routage d'Internet</strong>. Si tu envoies un paquet depuis Paris vers Tokyo, BGP est ce qui décide par quels chemins ce paquet va transiter. Il opère entre <strong>Systèmes Autonomes (AS)</strong> — des grands blocs de réseau gérés par des opérateurs (Orange, Free, Google…).
+      </p>
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <span class="callout-text"><strong>Retenir :</strong> BGP = le GPS d'Internet. Il ne gère pas le réseau interne d'une entreprise, il gère les routes entre grandes entités réseau.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔀</span> Layer 2 vs Layer 3</div>
+      <div class="compare">
+        <div class="compare-box left">
+          <h4>LAYER 2 — Liaison de données</h4>
+          <ul>
+            <li>Parle en <strong>adresses MAC</strong></li>
+            <li>Fonctionne dans un <strong>réseau local</strong></li>
+            <li>Matériel = Switch</li>
+            <li>Pas de routage possible</li>
+            <li>Exemple : Ethernet, WiFi</li>
+          </ul>
+        </div>
+        <div class="compare-box right">
+          <h4>LAYER 3 — Réseau</h4>
+          <ul>
+            <li>Parle en <strong>adresses IP</strong></li>
+            <li>Fonctionne entre <strong>réseaux différents</strong></li>
+            <li>Matériel = Routeur</li>
+            <li>Fait du routage de paquets</li>
+            <li>Exemple : IP, BGP, OSPF</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <strong>Analogie</strong>
+        Layer 2 c'est le courrier interne d'un bureau (on connaît les bureaux par leur nom). Layer 3 c'est La Poste nationale (on connaît les adresses postales et on sait comment router vers n'importe où).
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 1 -->
+  <div class="section" id="partie1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Partie 1 — Les outils</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📡</span> Logiciel de routage de paquets <span class="tag tag-key">BASE</span></div>
+      <p>
+        Un logiciel de routage de paquets est un programme qui <strong>lit les paquets IP qui arrivent et décide où les envoyer</strong> ensuite. Il maintient une <em>table de routage</em> : une liste de destinations avec le chemin pour y aller. Quand un paquet arrive, il regarde l'IP de destination, consulte sa table, et transfère le paquet vers le bon port/interface.
+      </p>
+      <div class="terminal">
+        <span class="comment"># Voir la table de routage d'une machine</span><br>
+        <span class="prompt">$ </span><span class="cmd">ip route show</span><br>
+        <span class="output">default via 192.168.1.1 dev eth0</span><br>
+        <span class="output">10.0.0.0/8 via 10.1.0.1 dev eth1</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🌐</span> BGPD — Border Gateway Protocol Daemon</div>
+      <p>
+        BGPD est le <strong>démon (service en arrière-plan) qui gère BGP</strong>. Il tourne sur un routeur et est chargé de :
+        <br>① Établir des connexions TCP avec d'autres routeurs BGP (ses <em>peers</em>)
+        <br>② Échanger des annonces de routes (« je connais le chemin vers le réseau X »)
+        <br>③ Mettre à jour la table de routage locale avec les meilleures routes apprises
+      </p>
+      <div class="highlight-box">
+        <strong>Dans le projet</strong>
+        BGPD vient du projet FRRouting (FRR) ou Quagga. Il s'installe dans ton image Docker et tourne comme un service sur tes routeurs virtuels dans GNS3.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔁</span> OSPFD — Open Shortest Path First Daemon</div>
+      <p>
+        OSPFD est le démon qui gère <strong>OSPF</strong>, un protocole de routage <em>interne</em> (intra-AS). Contrairement à BGP qui parle entre grands réseaux, OSPF gère le routage <strong>à l'intérieur d'un même réseau d'entreprise ou d'un AS</strong>.
+        <br><br>
+        Son principe : chaque routeur partage l'état de ses liens avec tous les autres (Link State). Tout le monde a la même carte du réseau et calcule les meilleurs chemins lui-même (algorithme Dijkstra).
+      </p>
+      <div class="compare">
+        <div class="compare-box left">
+          <h4>BGP (inter-AS)</h4>
+          <ul>
+            <li>Entre opérateurs différents</li>
+            <li>Basé sur des politiques</li>
+            <li>Lent à converger</li>
+            <li>Connexion TCP</li>
+          </ul>
+        </div>
+        <div class="compare-box right">
+          <h4>OSPF (intra-AS)</h4>
+          <ul>
+            <li>À l'intérieur d'un réseau</li>
+            <li>Basé sur le coût/métrique</li>
+            <li>Rapide à converger</li>
+            <li>Multicast IP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">⚙️</span> Routing Engine (Zebra/FRR)</div>
+      <p>
+        Le <strong>Routing Engine</strong> est le cœur du système de routage. C'est lui qui <strong>centralise toutes les routes apprises par les différents protocoles</strong> (BGP, OSPF…) et les injecte dans la table de routage du noyau Linux.
+        <br><br>
+        Dans FRRouting, ce rôle est joué par <code style="color:var(--accent); font-family:'JetBrains Mono',monospace;">zebra</code>. BGPD et OSPFD parlent à Zebra, et Zebra parle au kernel Linux.
+      </p>
+      <div class="highlight-box">
+        <strong>Analogie</strong>
+        Imagine OSPFD et BGPD comme des experts qui collectent des informations. Zebra est le chef qui synthétise toutes ces infos et prend la décision finale sur quelle route utiliser.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📦</span> BusyBox</div>
+      <p>
+        BusyBox est un <strong>outil qui regroupe des centaines de commandes Unix dans un seul binaire ultra-léger</strong>. C'est l'outil parfait pour construire des images Docker minimalistes pour des routeurs ou des hôtes de test.
+        <br><br>
+        Il embarque <code style="color:var(--accent); font-family:'JetBrains Mono',monospace;">ping</code>, <code style="color:var(--accent); font-family:'JetBrains Mono',monospace;">sh</code>, <code style="color:var(--accent); font-family:'JetBrains Mono',monospace;">ip</code>, <code style="color:var(--accent); font-family:'JetBrains Mono',monospace;">ls</code>, <code style="color:var(--accent); font-family:'JetBrains Mono',monospace;">cat</code>… sans avoir besoin d'un OS complet.
+      </p>
+      <div class="callout">
+        <span class="callout-icon">⚡</span>
+        <span class="callout-text"><strong>Pourquoi ?</strong> Une image Alpine/BusyBox pèse ~5 MB. Une Ubuntu complète ~200 MB. Pour simuler 10 hôtes dans GNS3, la différence est énorme en RAM et en temps de démarrage.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 2 -->
+  <div class="section" id="partie2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Partie 2 — VXLAN & Overlay</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔌</span> VLAN — Le problème de base</div>
+      <p>
+        Un VLAN (Virtual LAN) permet de <strong>segmenter logiquement un réseau physique</strong>. Tu as un seul switch physique, mais tu peux créer 10 réseaux virtuels isolés dessus. Chaque port est assigné à un VLAN, les machines dans des VLANs différents ne peuvent pas se parler sans passer par un routeur.
+        <br><br>
+        <strong>Limite :</strong> les VLANs utilisent un ID sur 12 bits = maximum <strong>4094 VLANs</strong>. Dans un data center avec des milliers de clients, c'est insuffisant.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🌉</span> VXLAN — La solution scalable <span class="tag tag-warn">IMPORTANT</span></div>
+      <p>
+        VXLAN (Virtual eXtensible LAN) est une <strong>technologie d'overlay</strong> : elle crée un <strong>réseau L2 virtuel au-dessus d'un réseau L3</strong>.
+        <br><br>
+        Concrètement : les trames Ethernet L2 sont <strong>encapsulées dans des paquets UDP</strong> et envoyées sur le réseau IP existant. De l'autre côté, elles sont désencapsulées et livrées comme si elles venaient d'un réseau local.
+      </p>
+      <div class="compare">
+        <div class="compare-box left">
+          <h4>VLAN</h4>
+          <ul>
+            <li>Tag sur 12 bits</li>
+            <li>Max 4094 VLANs</li>
+            <li>Limité au L2 physique</li>
+            <li>Même switch/datacenter</li>
+          </ul>
+        </div>
+        <div class="compare-box right">
+          <h4>VXLAN</h4>
+          <ul>
+            <li>VNI sur <strong>24 bits</strong></li>
+            <li>Max <strong>16 millions</strong> de réseaux</li>
+            <li>Voyage sur L3 (UDP)</li>
+            <li>Entre datacenters différents</li>
+          </ul>
+        </div>
+      </div>
+      <div class="terminal">
+        <span class="comment"># Structure d'un paquet VXLAN</span><br>
+        <span class="output">[ Ethernet L2 originale ]</span><br>
+        <span class="output">    ↓ encapsulée dans</span><br>
+        <span class="output">[ UDP header | port 4789 ]</span><br>
+        <span class="output">[ IP header  | src VTEP → dst VTEP ]</span><br>
+        <span class="output">[ VXLAN header | VNI = 10 ]</span><br>
+        <span class="output">[ Ethernet extérieure ]</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔀</span> Switch vs Bridge — Quelle différence ?</div>
+      <p>
+        Dans le projet, tu rencontres ces deux termes souvent confondus :
+        <br><br>
+        — Un <strong>Switch</strong> est un équipement réseau (physique ou virtuel) qui commute des trames L2 entre ses ports. Il apprend les adresses MAC et sait vers quel port envoyer chaque trame.
+        <br><br>
+        — Un <strong>Bridge Linux</strong> est une <strong>interface logicielle</strong> dans Linux qui fait exactement la même chose qu'un switch, mais en mode logiciel. Il relie plusieurs interfaces réseau au niveau L2.
+      </p>
+      <div class="terminal">
+        <span class="comment"># Créer un bridge Linux</span><br>
+        <span class="prompt">$ </span><span class="cmd">ip link add br0 type bridge</span><br>
+        <span class="prompt">$ </span><span class="cmd">ip link set eth0 master br0</span><br>
+        <span class="prompt">$ </span><span class="cmd">ip link set vxlan10 master br0</span><br>
+        <span class="comment"># eth0 et l'interface VXLAN sont maintenant dans le même L2</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📢</span> Broadcast vs Multicast <span class="tag tag-key">ORAL</span></div>
+      <div class="compare">
+        <div class="compare-box left">
+          <h4>BROADCAST</h4>
+          <ul>
+            <li>Envoyé à <strong>TOUS</strong> les hôtes</li>
+            <li>Ex: 255.255.255.255</li>
+            <li>Tous doivent lire le paquet</li>
+            <li>Gourmand en ressources</li>
+            <li>ARP, DHCP utilisent ça</li>
+          </ul>
+        </div>
+        <div class="compare-box right">
+          <h4>MULTICAST</h4>
+          <ul>
+            <li>Envoyé à un <strong>groupe ciblé</strong></li>
+            <li>Ex: 239.1.1.1</li>
+            <li>Seuls les membres du groupe lisent</li>
+            <li>Économe en ressources</li>
+            <li>VXLAN group mode utilise ça</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🎯</span>
+        <span class="callout-text"><strong>Dans le projet P2 :</strong> La partie "static" configure manuellement l'IP de chaque VTEP distant (unicast). La partie "group" utilise le multicast : les VTEPs s'auto-découvrent en rejoignant un groupe multicast. C'est plus scalable car tu n'as pas à déclarer chaque VTEP à la main.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3 -->
+  <div class="section" id="partie3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Partie 3 — BGP-EVPN</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🧠</span> Le problème avec VXLAN seul</div>
+      <p>
+        VXLAN encapsule les trames L2, c'est bien. Mais comment les VTEPs savent-ils <strong>où se trouvent les machines</strong> ? En mode statique/multicast, ils apprennent les MACs par <em>flooding</em> (inondation) : ils envoient partout et attendent les réponses. C'est du gaspillage.
+        <br><br>
+        <strong>BGP-EVPN résout ça</strong> en apportant un <em>plan de contrôle</em> intelligent à VXLAN.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🚀</span> BGP-EVPN — Ethernet VPN <span class="tag tag-warn">CLEF DU PROJET</span></div>
+      <p>
+        BGP-EVPN (Ethernet VPN) est une <strong>extension de BGP pour distribuer des informations MAC/IP</strong>. Au lieu d'apprendre les MACs par flooding, les VTEPs <strong>annoncent leurs MACs et IPs via BGP</strong>, comme si c'étaient des routes IP.
+        <br><br>
+        Résultat : chaque VTEP sait exactement où se trouve chaque machine sans envoyer de paquets inutiles. C'est le <strong>plan de contrôle</strong> de VXLAN.
+      </p>
+      <div class="highlight-box">
+        <strong>Analogie</strong>
+        VXLAN sans EVPN = chercher quelqu'un en criant son nom dans toute la ville (flood). VXLAN + EVPN = consulter un annuaire centralisé (BGP) qui sait où tout le monde habite.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🪞</span> Route Reflection — Éviter le full-mesh</div>
+      <p>
+        En BGP interne (iBGP), la règle de base dit que <strong>chaque routeur doit avoir une session BGP avec tous les autres</strong>. Avec 10 routeurs, ça fait 45 sessions. Avec 100, ça fait 4950. Ingérable.
+        <br><br>
+        Le <strong>Route Reflector (RR)</strong> est un routeur central. Tous les autres (les <em>clients</em>) se connectent uniquement à lui. Quand il reçoit une route d'un client, il la <em>reflète</em> (redistribue) à tous les autres clients.
+      </p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:auto;">
+          <!-- Full mesh left -->
+          <text x="100" y="20" fill="#64748b" font-size="11" font-family="JetBrains Mono" text-anchor="middle">SANS RR (full-mesh)</text>
+          <circle cx="100" cy="60" r="18" fill="#0d1526" stroke="#1e2d45" stroke-width="1.5"/>
+          <circle cx="60" cy="130" r="18" fill="#0d1526" stroke="#1e2d45" stroke-width="1.5"/>
+          <circle cx="140" cy="130" r="18" fill="#0d1526" stroke="#1e2d45" stroke-width="1.5"/>
+          <circle cx="100" cy="170" r="18" fill="#0d1526" stroke="#1e2d45" stroke-width="1.5"/>
+          <!-- lines full mesh -->
+          <line x1="100" y1="78" x2="60" y2="112" stroke="#ef4444" stroke-width="1" opacity="0.6"/>
+          <line x1="100" y1="78" x2="140" y2="112" stroke="#ef4444" stroke-width="1" opacity="0.6"/>
+          <line x1="100" y1="78" x2="100" y2="152" stroke="#ef4444" stroke-width="1" opacity="0.6"/>
+          <line x1="60" y1="148" x2="100" y2="152" stroke="#ef4444" stroke-width="1" opacity="0.6"/>
+          <line x1="140" y1="148" x2="100" y2="152" stroke="#ef4444" stroke-width="1" opacity="0.6"/>
+          <line x1="60" y1="130" x2="140" y2="130" stroke="#ef4444" stroke-width="1" opacity="0.6"/>
+          <text x="60" y="133" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R1</text>
+          <text x="100" y="63" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R2</text>
+          <text x="140" y="133" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R3</text>
+          <text x="100" y="173" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R4</text>
+          <!-- Arrow -->
+          <text x="220" y="100" fill="#64748b" font-size="20" text-anchor="middle">→</text>
+          <!-- Route Reflector right -->
+          <text x="400" y="20" fill="#64748b" font-size="11" font-family="JetBrains Mono" text-anchor="middle">AVEC RR</text>
+          <circle cx="400" cy="100" r="22" fill="#0d1526" stroke="#00e5ff" stroke-width="2"/>
+          <text x="400" y="104" fill="#00e5ff" font-size="9" font-family="JetBrains Mono" text-anchor="middle">RR</text>
+          <circle cx="320" cy="60" r="16" fill="#0d1526" stroke="#1e2d45" stroke-width="1.5"/>
+          <circle cx="480" cy="60" r="16" fill="#0d1526" stroke="#1e2d45" stroke-width="1.5"/>
+          <circle cx="320" cy="140" r="16" fill="#0d1526" stroke="#1e2d45" stroke-width="1.5"/>
+          <circle cx="480" cy="140" r="16" fill="#0d1526" stroke="#1e2d45" stroke-width="1.5"/>
+          <text x="320" y="63" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R1</text>
+          <text x="480" y="63" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R2</text>
+          <text x="320" y="143" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R3</text>
+          <text x="480" y="143" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R4</text>
+          <line x1="336" y1="68" x2="384" y2="88" stroke="#10b981" stroke-width="1.5" opacity="0.8"/>
+          <line x1="464" y1="68" x2="416" y2="88" stroke="#10b981" stroke-width="1.5" opacity="0.8"/>
+          <line x1="336" y1="132" x2="384" y2="112" stroke="#10b981" stroke-width="1.5" opacity="0.8"/>
+          <line x1="464" y1="132" x2="416" y2="112" stroke="#10b981" stroke-width="1.5" opacity="0.8"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔚</span> VTEP — VXLAN Tunnel End Point</div>
+      <p>
+        Un VTEP est le <strong>point de terminaison du tunnel VXLAN</strong>. C'est lui qui fait le travail d'encapsulation/désencapsulation.
+        <br><br>
+        — Quand une trame L2 part d'un hôte, le VTEP local <strong>encapsule</strong> cette trame dans un paquet UDP/VXLAN et l'envoie sur le réseau IP.
+        <br>— Quand le VTEP distant reçoit ce paquet UDP, il <strong>désencapsule</strong> la trame originale et la livre à l'hôte destination comme si elle venait d'un réseau local.
+      </p>
+      <div class="highlight-box">
+        <strong>Concrètement dans le projet</strong>
+        Chaque routeur qui a une interface VXLAN est un VTEP. Son IP propre (loopback) est l'adresse du VTEP. BGP-EVPN permet aux VTEPs de se connaître entre eux automatiquement.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🏷️</span> VNI — VXLAN Network Identifier</div>
+      <p>
+        Le VNI est l'<strong>identifiant du segment réseau VXLAN</strong>. C'est l'équivalent du VLAN ID, mais codé sur <strong>24 bits</strong> (soit 16 millions de valeurs possibles).
+        <br><br>
+        Dans le projet, le VNI est toujours <strong>10</strong>. Toutes les machines dans le même VNI peuvent se "voir" au niveau L2, même si elles sont sur des routeurs différents.
+      </p>
+      <div class="terminal">
+        <span class="comment"># Créer une interface VXLAN avec VNI=10</span><br>
+        <span class="prompt">$ </span><span class="cmd">ip link add vxlan10 type vxlan id 10 \</span><br>
+        <span class="output">    dstport 4789 local 1.1.1.1 nolearning</span><br>
+        <span class="prompt">$ </span><span class="cmd">ip link set vxlan10 up</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🛣️</span> Routes Type 2 vs Type 3 <span class="tag tag-warn">TRÈS IMPORTANT</span></div>
+      <div class="route-cards">
+        <div class="route-card t2">
+          <div class="route-type-num">2</div>
+          <h4>Type 2 — MAC/IP Advertisement</h4>
+          <p>Annonce qu'une <strong>adresse MAC (et son IP associée)</strong> est accessible derrière tel VTEP. Apparaît quand un hôte est allumé et que son MAC est appris.</p>
+        </div>
+        <div class="route-card t3">
+          <div class="route-type-num">3</div>
+          <h4>Type 3 — Inclusive Multicast</h4>
+          <p>Annonce qu'un <strong>VTEP existe</strong> et participe au VNI. Permet aux VTEPs de se découvrir mutuellement même sans hôte actif.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">🔬</span>
+        <span class="callout-text">
+          <strong>Scénario de la soutenance :</strong><br>
+          1. Tous hosts OFF → seules les routes <strong>Type 3</strong> existent (les VTEPs se connaissent)<br>
+          2. On allume 1 host SANS IP → une route <strong>Type 2</strong> apparaît avec son MAC<br>
+          3. On allume tous les hosts AVEC IP → routes Type 2 pour chaque MAC+IP, le ping fonctionne
+        </span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">✅</span> Checklist soutenance</div>
+      <p style="margin-bottom:12px; color: #94a3b8; font-size: 0.88rem;">Points à ne pas rater le jour J :</p>
+      <div class="terminal">
+        <span class="comment"># P1 — Vérifier les services actifs</span><br>
+        <span class="prompt">$ </span><span class="cmd">vtysh -c "show bgp summary"</span><br>
+        <span class="prompt">$ </span><span class="cmd">vtysh -c "show ip ospf neighbor"</span><br><br>
+        <span class="comment"># P2 — Tester la connectivité VXLAN (ID=10 obligatoire)</span><br>
+        <span class="prompt">$ </span><span class="cmd">ping &lt;IP_hôte_distant&gt;</span><br>
+        <span class="comment"># Wireshark : vérifier l'encapsulation VXLAN (UDP 4789)</span><br><br>
+        <span class="comment"># P3 — Vérifier les routes EVPN</span><br>
+        <span class="prompt">$ </span><span class="cmd">vtysh -c "show bgp l2vpn evpn"</span><br>
+        <span class="comment"># Avant host : seulement type 3</span><br>
+        <span class="comment"># Après 1 host UP : type 2 visible</span><br>
+        <span class="comment"># Wireshark : paquets OSPF visibles</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
